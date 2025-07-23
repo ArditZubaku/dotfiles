@@ -23,6 +23,11 @@
         "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
     },
     {
+        "command": "workbench.action.gotoSymbol",
+        "key": "space s s",
+        "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
+    },
+    {
         "args": {
             "commands": [
                 "workbench.action.toggleSidebarVisibility",
@@ -51,12 +56,22 @@
     },
     {
         "command": "workbench.action.splitEditor",
-        "key": "s h",
+        "key": "space s h",
         "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
     },
     {
         "command": "workbench.action.splitEditorDown",
-        "key": "s v",
+        "key": "space s v",
+        "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
+    },
+    {
+        "key": "tab",
+        "command": "workbench.action.nextEditorInGroup",
+        "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
+    },
+    {
+        "key": "shift-tab",
+        "command": "workbench.action.previousEditorInGroup",
         "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
     },
     // Coding

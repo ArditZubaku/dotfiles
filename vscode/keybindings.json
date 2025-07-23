@@ -66,8 +66,13 @@
     },
     {
         "key": "tab",
+        "command": "github.copilot.acceptSuggestion",
+        "when": "editorTextFocus && github.copilot.suggestionVisible"
+    },
+    {
+        "key": "tab",
         "command": "workbench.action.nextEditorInGroup",
-        "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
+        "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus) && !github.copilot.suggestionVisible"
     },
     {
         "key": "shift-l",

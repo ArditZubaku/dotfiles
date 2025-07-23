@@ -254,5 +254,11 @@
         "command": "workbench.action.debug.continue",
         "key": "space d c",
         "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus) && inDebugMode && debugState == 'stopped'"
+    },
+    // Terminal
+    {
+        "command": "workbench.action.terminal.focus",
+        "key": "space f t",
+        "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
     }
 ]

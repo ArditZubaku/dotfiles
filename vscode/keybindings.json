@@ -71,7 +71,17 @@
     },
     {
         "key": "shift-tab",
-        "command": "workbench.action.previousEditorInGroup",
+        "command": "workbench.action.nextEditorInGroup",
+        "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
+    },
+    {
+        "key": "space g e",
+        "command": "workbench.view.scm",
+        "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
+    },
+    {
+        "key": "space /",
+        "command": "workbench.action.findInFiles",
         "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
     },
     // Coding

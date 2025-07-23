@@ -75,13 +75,13 @@
         "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
     },
     {
-        "key": "space g e",
-        "command": "workbench.view.scm",
+        "key": "space /",
+        "command": "workbench.action.findInFiles",
         "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
     },
     {
-        "key": "space /",
-        "command": "workbench.action.findInFiles",
+        "key": "ctrl-f",
+        "command": "actions.find",
         "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
     },
     // Coding
@@ -118,6 +118,11 @@
     {
         "command": "workbench.action.closeActiveEditor",
         "key": "space b d",
+        "when": "(vim.mode == 'Normal' && editorTextFocus) || !inputFocus"
+    },
+    {
+        "command": "workbench.action.closeActiveEditor",
+        "key": "ctrl-w",
         "when": "(vim.mode == 'Normal' && editorTextFocus) || !inputFocus"
     },
     {
@@ -260,5 +265,72 @@
         "command": "workbench.action.terminal.focus",
         "key": "space f t",
         "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
+    },
+    {
+        "command": "runCommands",
+        "args": {
+            "commands": [
+                "workbench.view.scm",
+                "workbench.scm.focus"
+            ]
+        },
+        "key": "space g e",
+        "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
+    },
+    {
+        "command": "git.commit",
+        "key": "space g c",
+        "when": "vim.mode == 'Normal' && (editorTextFocus || scmViewletVisible)"
+    },
+    {
+        "command": "git.stage",
+        "key": "space g s",
+        "when": "vim.mode == 'Normal' && (editorTextFocus || scmViewletVisible)"
+    },
+    {
+        "command": "git.unstage",
+        "key": "space g u",
+        "when": "vim.mode == 'Normal' && (editorTextFocus || scmViewletVisible)"
+    },
+    {
+        "command": "git.openChange",
+        "key": "space g d",
+        "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
+    },
+    {
+        "key": "ctrl+i",
+        "command": "inlineChat.start",
+        "when": "inlineChatHasEditsAgent && inlineChatPossible && !editorReadonly && !editorSimpleInput || inlineChatHasProvider && inlineChatPossible && !editorReadonly && !editorSimpleInput"
+    },
+     {
+        "key": "ctrl+a",
+        "command": "editor.action.selectAll",
+        "when": "editorTextFocus"
+    },
+    {
+        "key": "ctrl+v",
+        "command": "editor.action.clipboardPasteAction",
+        "when": "editorTextFocus && !editorReadonly"
+    },
+    {
+        "key": "ctrl+c",
+        "command": "runCommands",
+        "args": {
+            "commands": [
+                "editor.action.clipboardCopyAction",
+                "cancelSelection"
+            ]
+        },
+        "when": "editorTextFocus && editorHasSelection"
+    },
+    {
+        "key": "ctrl+c",
+        "command": "editor.action.clipboardCopyAction",
+        "when": "editorTextFocus && !editorHasSelection"
+    },
+    {
+        "key": "ctrl+x",
+        "command": "editor.action.clipboardCutAction",
+        "when": "editorTextFocus && !editorReadonly"
     }
 ]

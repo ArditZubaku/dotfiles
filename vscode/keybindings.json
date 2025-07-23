@@ -70,7 +70,17 @@
         "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
     },
     {
+        "key": "shift-l",
+        "command": "workbench.action.nextEditorInGroup",
+        "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
+    },
+    {
         "key": "shift-tab",
+        "command": "workbench.action.nextEditorInGroup",
+        "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
+    },
+    {
+        "key": "shift-h",
         "command": "workbench.action.nextEditorInGroup",
         "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
     },

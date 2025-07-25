@@ -28,6 +28,11 @@
         "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
     },
     {
+        "command": "workbench.action.showAllSymbols",
+        "key": "space s shift+s",
+        "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
+    },
+    {
         "args": {
             "commands": [
                 "workbench.action.toggleSidebarVisibility",

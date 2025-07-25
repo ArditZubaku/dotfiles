@@ -1,0 +1,76 @@
+{
+    "editor.mouseWheelZoom": true,
+    "workbench.colorTheme": "JetBrains + VSCode Dark Modern",
+    "workbench.iconTheme": "vscode-jetbrains-icon-theme-2023-auto",
+    "workbench.productIconTheme": "jetbrains-idea-product-icon-theme",
+    "files.autoSave": "afterDelay",
+    "terminal.integrated.profiles.windows": {
+        "PowerShell": {
+            "source": "PowerShell",
+            "icon": "terminal-powershell"
+        },
+        "Command Prompt": {
+            "path": [
+                "${env:windir}\\Sysnative\\cmd.exe",
+                "${env:windir}\\System32\\cmd.exe"
+            ],
+            "args": [],
+            "icon": "terminal-cmd"
+        },
+        "Git Bash": {
+            "source": "Git Bash"
+        },
+        "Arch (WSL)": {
+            "path": "C:\\Windows\\System32\\wsl.exe",
+            "args": [
+                "-d",
+                "Arch"
+            ]
+        }
+    },
+    "terminal.integrated.defaultProfile.windows": "Arch (WSL)",
+    "git.autofetch": true,
+    "go.toolsManagement.autoUpdate": true,
+    "github.copilot.nextEditSuggestions.enabled": true,
+    "extensions.experimental.affinity": {
+        "asvetliakov.vscode-neovim": 1
+    },
+    "vim.smartRelativeLine": true,
+    "editor.lineNumbers": "relative",
+    "vim.useSystemClipboard": true,
+    "github.copilot.enable": {
+        "*": true,
+        "plaintext": false,
+        "markdown": false,
+        "scminput": false,
+        "go": false
+    },
+    "workbench.statusBar.visible": false,
+    "editor.stickyScroll.enabled": false,
+    "editor.minimap.enabled": false,
+    "window.menuBarVisibility": "compact",
+    "workbench.activityBar.location": "hidden",
+    "editor.fontFamily": "JetBrains Mono, Menlo, Monaco, 'Courier New', monospace",
+    "editor.fontSize": 15,
+    "editor.lineHeight": 1.7,
+    "git.confirmSync": false,
+    "editor.inlayHints.fontSize": 3,
+    "go.inlayHints.compositeLiteralTypes": true,
+    "go.inlayHints.compositeLiteralFields": true,
+    "go.inlayHints.assignVariableTypes": true,
+    "go.inlayHints.functionTypeParameters": true,
+    "go.inlayHints.parameterNames": true,
+    "go.inlayHints.rangeVariableTypes": true,
+    "go.inlayHints.constantValues": true,
+    "editor.inlayHints.enabled": "offUnlessPressed",
+    "workbench.reduceMotion": "on",
+    "gopls": {
+        "ui.semanticTokens": true,
+        "symbolScope": "workspace", // default, but let's be explicit
+        "directoryFilters": [
+            "-vendor",
+            "-go/pkg/mod" // hides Go modules
+        ],
+        "ui.navigation.symbolStyle": "Dynamic" // Optional: better sorting
+    }
+}

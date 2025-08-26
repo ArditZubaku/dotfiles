@@ -91,7 +91,7 @@
     },
     {
         "key": "shift-h",
-        "command": "workbench.action.nextEditorInGroup",
+        "command": "workbench.action.previousEditorInGroup",
         "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus)"
     },
     {

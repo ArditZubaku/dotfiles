@@ -1,0 +1,154 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
+[
+  // === Pane Navigation (ctrl-hjkl) ===
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-j": "workspace::ActivatePaneDown"
+    }
+  },
+
+  // === Global shortcuts ===
+  {
+    "bindings": {
+      "cmd-i": "agent::AddSelectionToThread",
+      "ctrl-s": "workspace::Save",
+      "ctrl-shift-s": "workspace::SaveAll",
+      "ctrl-p": "file_finder::Toggle",
+      "ctrl-shift-p": "command_palette::Toggle",
+      "ctrl-`": "workspace::ToggleBottomDock",
+      "ctrl-b": "project_panel::Toggle",
+      "ctrl-tab": "pane::ActivateNextItem",
+      "ctrl-shift-tab": "pane::ActivatePreviousItem",
+      "ctrl-shift-f": "project_search::ToggleFocus",
+      "ctrl-shift-g": "git_panel::ToggleFocus",
+      "ctrl-shift-d": "debug_panel::Toggle",
+      "ctrl-shift-x": "zed::Extensions",
+      "ctrl-shift-c": "workspace::CopyPath",
+      "ctrl-z": "editor::Undo",
+      "ctrl-y": "editor::Redo",
+      "ctrl-shift-z": "editor::Redo"
+    }
+  },
+
+  // === Vim Normal mode ===
+  {
+    "context": "Editor && vim_mode == normal",
+    "bindings": {
+      // Pane navigation (override vim ctrl-h backspace)
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-j": "workspace::ActivatePaneDown",
+
+      // File navigation
+      "space space": "file_finder::Toggle",
+      "space e": "project_panel::ToggleFocus",
+      "ctrl-f": "buffer_search::Deploy",
+
+      // Symbols
+      "space s s": "outline::Toggle",
+      "space s shift-s": "project_symbols::Toggle",
+
+      // Splits
+      "space s h": "pane::SplitRight",
+      "space s v": "pane::SplitDown",
+
+      // Tab navigation
+      "tab": "pane::ActivateNextItem",
+      "shift-tab": "pane::ActivatePreviousItem",
+      "shift-l": "pane::ActivateNextItem",
+      "shift-h": "pane::ActivatePreviousItem",
+
+      // Search
+      "space /": "workspace::NewSearch",
+      "space s g": "workspace::NewSearch",
+
+      // Code actions
+      "space c a": "editor::ToggleCodeActions",
+      "shift-k": "editor::Hover",
+      "space c r": "editor::Rename",
+      "space c s": "outline::Toggle",
+
+      // Buffer management
+      "space b d": "pane::CloseActiveItem",
+      "ctrl-w": "pane::CloseActiveItem",
+      "space b o": "pane::CloseOtherItems",
+
+      // Go to
+      "space g d": "editor::GoToDefinition",
+      "space g r": "editor::FindAllReferences",
+      "space g i": "editor::GoToImplementation",
+
+      // Git
+      "space g g": "git_panel::ToggleFocus",
+      "space g e": "git_panel::ToggleFocus",
+      "space g c": "git::Commit",
+      "space g s": "git::StageFile",
+      "space g u": "git::UnstageFile",
+
+      // Multi-cursor
+      "ctrl-n": "editor::SelectNext",
+
+      // Terminal
+      "space f t": "terminal_panel::ToggleFocus",
+
+      // Debug
+      "space d a": "debugger::Start",
+      "space d t": "debugger::Stop",
+      "space d o": "debugger::StepOver",
+      "space d b": "editor::ToggleBreakpoint",
+      "space d e": "editor::Hover",
+      "space d c": "debugger::Continue",
+
+      // Agent (ctrl-i is in VimControl context below)
+      "ctrl-a": "editor::SelectAll",
+      "ctrl-v": "editor::Paste",
+      "ctrl-c": "editor::Copy",
+      "ctrl-x": "editor::Cut"
+    }
+  },
+
+  // === Vim Visual mode ===
+  {
+    "context": "Editor && vim_mode == visual",
+    "bindings": {
+      "shift-k": "editor::MoveLineUp",
+      "shift-j": "editor::MoveLineDown",
+      "ctrl-n": "editor::SelectNext"
+    }
+  },
+  // === Project Panel ===
+  {
+    "context": "ProjectPanel && !editing",
+    "bindings": {
+      "space e": "project_panel::Toggle",
+      "r": "project_panel::Rename",
+      "c": "project_panel::Copy",
+      "p": "project_panel::Paste",
+      "x": "project_panel::Cut",
+      "d": "project_panel::Trash",
+      "a": "project_panel::NewFile",
+      "s": "project_panel::OpenSplitVertical",
+      "shift-s": "project_panel::OpenSplitHorizontal",
+      "enter": "project_panel::OpenPermanent"
+    }
+  },
+
+  // === Agent Panel ===
+  {
+    "context": "Editor && vim_mode == normal && agent",
+    "bindings": {
+      "ctrl-h": "workspace::ActivatePaneLeft"
+    }
+  }
+]

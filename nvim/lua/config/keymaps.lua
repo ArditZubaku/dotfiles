@@ -35,3 +35,43 @@ end, { desc = "Split Window Horizontally" })
 vim.keymap.set("n", "<leader>sh", function()
   vim.cmd("vsplit") -- vertical split (new window right)
 end, { desc = "Split Window Vertically" })
+--
+-- local function tmux(cmd)
+--   if not vim.env.TMUX then
+--     vim.notify("Not inside tmux", vim.log.levels.WARN)
+--     return
+--   end
+--
+--   vim.fn.system({ "tmux", unpack(vim.split(cmd, " ")) })
+-- end
+--
+-- -- Split tmux panes
+-- vim.keymap.set("n", "<leader>th", function()
+--   tmux("split-window -h")
+-- end, { desc = "tmux split horizontal" })
+--
+-- vim.keymap.set("n", "<leader>tv", function()
+--   tmux("split-window -v")
+-- end, { desc = "tmux split vertical" })
+--
+-- -- New tmux window (tab)
+-- vim.keymap.set("n", "<leader>tn", function()
+--   tmux("new-window")
+-- end, { desc = "tmux new window" })
+--
+-- -- Close pane
+-- vim.keymap.set("n", "<leader>tq", function()
+--   tmux("kill-pane")
+-- end, { desc = "tmux close pane" })
+
+-- Remove LazyVim window navigation
+vim.keymap.del("n", "<C-h>")
+vim.keymap.del("n", "<C-j>")
+vim.keymap.del("n", "<C-k>")
+vim.keymap.del("n", "<C-l>")
+
+-- Rebind to tmux navigator
+vim.keymap.set("n", "<C-h>", "<cmd>TmuxNavigateLeft<cr>", { silent = true })
+vim.keymap.set("n", "<C-j>", "<cmd>TmuxNavigateDown<cr>", { silent = true })
+vim.keymap.set("n", "<C-k>", "<cmd>TmuxNavigateUp<cr>", { silent = true })
+vim.keymap.set("n", "<C-l>", "<cmd>TmuxNavigateRight<cr>", { silent = true })

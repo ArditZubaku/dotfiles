@@ -59,6 +59,17 @@ return {
         layout_config = { prompt_position = "top" },
         sorting_strategy = "ascending",
         winblend = 0,
+        file_ignore_patterns = {
+          "^vendor/",
+          "^node_modules/",
+          "^dist/",
+          "^build/",
+          "%.lock",
+          "node_modules/",
+          "vendor/",
+          "%.cache/", -- Example for files ending with .cache
+          ".git/", -- If you want to ignore .git folder in find_files
+        },
       },
     },
   },
